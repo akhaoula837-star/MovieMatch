@@ -58,13 +58,45 @@ export class AuthService {
     }
   }
 
-  // Connexion
-  login(email: string, password: string): Promise<UserCredential> {
-    return signInWithEmailAndPassword(
+  // Connexion avec vérification du statut du compte
+  async login(
+    email: string,
+    password: string
+  ): Promise<UserCredential> {
+
+    const credential = await signInWithEmailAndPassword(
       this.auth,
       email,
       password
     );
+
+    try {
+
+      // Récupérer le profil depuis Firestore
+      const profile = await this.userService.getUserProfile(
+        credential.user.uid
+      );
+
+      // Vérifier l'existence du profil
+      if (!profile) {
+        throw new Error('USER_PROFILE_NOT_FOUND');
+      }
+
+      // Vérifier si le compte est actif
+      if (!profile.isActive) {
+        throw new Error('ACCOUNT_DISABLED');
+      }
+
+      // Connexion autorisée
+      return credential;
+
+    } catch (error) {
+
+      // Déconnecter l'utilisateur si la vérification échoue
+      await signOut(this.auth);
+
+      throw error;
+    }
   }
 
   // Déconnexion
