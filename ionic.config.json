@@ -4,4 +4,8 @@
     "capacitor": {}
   },
   "type": "angular-standalone"
+=======
+  "name": "moviewatch",
+  "integrations": {},
+  "type": "angular"
 }
