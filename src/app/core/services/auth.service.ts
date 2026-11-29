@@ -6,10 +6,12 @@ import {
   authState,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  signOut
+  signOut,
+  deleteUser
 } from '@angular/fire/auth';
 
 import type { UserCredential } from 'firebase/auth';
+import { UserService } from './user.service';
 
 @Injectable({
   providedIn: 'root'
@@ -17,17 +19,43 @@ import type { UserCredential } from 'firebase/auth';
 export class AuthService {
 
   private auth = inject(Auth);
+  private userService = inject(UserService);
 
-  // Observer l'état de connexion de l'utilisateur
+  // Observer l'état de connexion
   user$ = authState(this.auth);
 
-  // Inscription
-  register(email: string, password: string): Promise<UserCredential> {
-    return createUserWithEmailAndPassword(
+  // Inscription avec création du profil Firestore
+  async registerWithProfile(
+    email: string,
+    password: string,
+    profile: {
+      nom: string;
+      prenom: string;
+      age: number;
+    }
+  ): Promise<UserCredential> {
+
+    const credential = await createUserWithEmailAndPassword(
       this.auth,
       email,
       password
     );
+
+    try {
+      await this.userService.createUserProfile(
+        credential.user.uid,
+        {
+          ...profile,
+          email
+        }
+      );
+
+      return credential;
+
+    } catch (error) {
+      await deleteUser(credential.user);
+      throw error;
+    }
   }
 
   // Connexion
