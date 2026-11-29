@@ -1,6 +1,9 @@
 
 import { bootstrapApplication } from '@angular/platform-browser';
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/feature/movies
 import {
   RouteReuseStrategy,
   provideRouter,
@@ -8,6 +11,7 @@ import {
   withPreloading,
   PreloadAllModules,
 } from '@angular/router';
+<<<<<<< HEAD
 
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
 
@@ -23,10 +27,18 @@ import { getFirestore } from 'firebase/firestore';
 import { AppComponent } from './app/app.component';
 import { routes } from './app/app.routes';
 import { environment } from './environments/environment';
+=======
+import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
+import { provideHttpClient } from '@angular/common/http';
+
+import { AppComponent } from './app/app.component';
+import { routes } from './app/app.routes';
+>>>>>>> origin/feature/movies
 
 bootstrapApplication(AppComponent, {
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
+<<<<<<< HEAD
 
     provideIonicAngular(),
 
@@ -46,3 +58,11 @@ bootstrapApplication(AppComponent, {
     provideFirestore(() => getFirestore()),
   ],
 });
+=======
+    provideIonicAngular(),
+    provideRouter(routes, withPreloading(PreloadAllModules), withComponentInputBinding()),
+    provideHttpClient(),
+  ],
+});
+
+>>>>>>> origin/feature/movies

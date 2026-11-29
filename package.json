@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
   "name": "MovieMatch",
+=======
+  "name": "MovieMatchApp",
+>>>>>>> origin/feature/movies
   "version": "0.0.1",
   "author": "Ionic Framework",
   "homepage": "https://ionicframework.com/",
@@ -23,7 +27,10 @@
     "@angular/common": "22.3.0",
     "@angular/compiler": "22.3.0",
     "@angular/core": "22.3.0",
+<<<<<<< HEAD
     "@angular/fire": "22.0.0-rc.1",
+=======
+>>>>>>> origin/feature/movies
     "@angular/forms": "22.3.0",
     "@angular/platform-browser": "22.3.0",
     "@angular/router": "22.3.0",
@@ -32,9 +39,14 @@
     "@capacitor/haptics": "8.0.2",
     "@capacitor/keyboard": "8.0.6",
     "@capacitor/status-bar": "8.0.4",
+<<<<<<< HEAD
     "@ionic/angular": "^9.0.0",
     "firebase": "^12.19.0",
     "ionicons": "^8.1.0",
+=======
+    "@ionic/angular": "^9.0.14",
+    "ionicons": "^8.1.1",
+>>>>>>> origin/feature/movies
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

@@ -119,7 +119,11 @@
     "schematicCollections": [
       "@ionic/angular-toolkit"
     ],
+<<<<<<< HEAD
     "analytics": false
+=======
+    "analytics": "61643b80-55bf-43ca-bb88-a3b76aae2e72"
+>>>>>>> origin/feature/movies
   },
   "schematics": {
     "@ionic/angular-toolkit:component": {

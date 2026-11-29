@@ -1,5 +1,11 @@
+<<<<<<< HEAD
 {
   "name": "MovieMatch",
+=======
+
+{
+  "name": "MovieMatchApp",
+>>>>>>> origin/feature/movies
   "integrations": {
     "capacitor": {}
   },
