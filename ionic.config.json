@@ -1,11 +1,8 @@
+
 {
   "name": "MovieMatchApp",
   "integrations": {
     "capacitor": {}
   },
   "type": "angular-standalone"
-=======
-  "name": "moviewatch",
-  "integrations": {},
-  "type": "angular"
 }
