@@ -1,11 +1,12 @@
 
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { map, switchMap, take } from 'rxjs';
+import { map, take, switchMap, from, of, catchError } from 'rxjs';
+
 import { AuthService } from '../services/auth.service';
 import { UserService } from '../services/user.service';
-// Guard pour vérifier si l'utilisateur est connecté et a le rôle d'administrateur
-export const adminGuard: CanActivateFn = () => {
+
+export const authGuard: CanActivateFn = (_route, state) => {
 
   const authService = inject(AuthService);
   const userService = inject(UserService);
@@ -13,23 +14,38 @@ export const adminGuard: CanActivateFn = () => {
 
   return authService.user$.pipe(
     take(1),
-    switchMap(async (user) => {
 
-      // Vérifier si l'utilisateur est connecté
+    switchMap(user => {
+
+      // Vérifier la connexion
       if (!user) {
-        return router.createUrlTree(['/login']);
+        return of(
+          router.createUrlTree(['/login'], {
+            queryParams: { returnUrl: state.url }
+          })
+        );
       }
 
-      // Récupérer son profil depuis Firestore
-      const profile = await userService.getUserProfile(user.uid);
+      // Vérifier le profil Firestore
+      return from(
+        userService.getUserProfile(user.uid)
+      ).pipe(
 
-      // Vérifier son rôle et son statut
-      if (profile && profile.role === 'admin' && profile.isActive) {
-        return true;
-      }
+        map(profile => {
 
-      // Refuser l'accès
-      return router.createUrlTree(['/home']);
+          // Autoriser uniquement les comptes actifs
+          if (profile && profile.isActive) {
+            return true;
+          }
+
+          return router.createUrlTree(['/login']);
+        }),
+
+        // Refuser l'accès si la lecture Firestore échoue
+        catchError(() =>
+          of(router.createUrlTree(['/login']))
+        )
+      );
     })
   );
 };
