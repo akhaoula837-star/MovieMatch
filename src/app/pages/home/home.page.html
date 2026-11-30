@@ -2,6 +2,26 @@
 <ion-header>
   <ion-toolbar color="dark">
     <ion-title>MovieMatch 🎬</ion-title>
+
+    <ion-buttons slot="end">
+      <ng-container *ngIf="authService.user$ | async; else guest">
+        <ion-button routerLink="/profile">
+          <ion-icon
+            slot="icon-only"
+            name="person-circle-outline">
+          </ion-icon>
+        </ion-button>
+      </ng-container>
+
+      <ng-template #guest>
+        <ion-button routerLink="/login">
+          <ion-icon
+            slot="icon-only"
+            name="log-in-outline">
+          </ion-icon>
+        </ion-button>
+      </ng-template>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
@@ -9,17 +29,17 @@
 
   <h1>Discover Movies</h1>
 
-<p>Loading: {{ isLoading }}</p>
-<p>Number of movies: {{ movies.length }}</p>
+  <p>Loading: {{ isLoading }}</p>
+  <p>Number of movies: {{ movies.length }}</p>
 
-<div class="movies-grid">
-  <div class="movie-card" *ngFor="let movie of movies">
-    <img
-      [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
-      [alt]="movie.title"
-    />
-    <h2>{{ movie.title }}</h2>
+  <div class="movies-grid">
+    <div class="movie-card" *ngFor="let movie of movies">
+      <img
+        [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
+        [alt]="movie.title"
+      />
+      <h2>{{ movie.title }}</h2>
+    </div>
   </div>
-</div>
 
 </ion-content>
