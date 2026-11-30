@@ -60,26 +60,27 @@ export class HomePage implements OnInit {
   }
 
   loadPopularMovies() {
-    this.isLoading = true;
-    this.errorMessage = '';
+  this.isLoading = true;
+  this.errorMessage = '';
 
-    this.movieService.getPopularMovies()
-      .pipe(
-        finalize(() => {
-          this.isLoading = false;
-          console.log('FINALIZE:', this.isLoading);
-          console.log('MOVIES COUNT:', this.movies.length);
-        })
-      )
-      .subscribe({
-        next: (response) => {
-          this.movies = response.results;
-          console.log('MOVIES:', this.movies.length);
-        },
-        error: (error) => {
-          console.error('TMDB Error:', error);
-          this.errorMessage = 'Impossible de récupérer les films.';
-        }
-      });
-  }
+  console.log('Début chargement des films...');
+
+  this.movieService.getPopularMovies().subscribe({
+    next: (response) => {
+      console.log('Réponse TMDB complète :', response);
+
+      this.movies = response.results || [];
+
+      console.log('Nombre de films :', this.movies.length);
+
+      this.isLoading = false;
+    },
+    error: (error) => {
+      console.error('Erreur TMDB complète :', error);
+
+      this.errorMessage = 'Impossible de récupérer les films.';
+      this.isLoading = false;
+    }
+  });
+}
 }

@@ -1,26 +1,17 @@
-
 <ion-header>
   <ion-toolbar color="dark">
     <ion-title>MovieMatch 🎬</ion-title>
 
     <ion-buttons slot="end">
-      <ng-container *ngIf="authService.user$ | async; else guest">
-        <ion-button routerLink="/profile">
-          <ion-icon
-            slot="icon-only"
-            name="person-circle-outline">
-          </ion-icon>
-        </ion-button>
-      </ng-container>
+      @let user = authService.user$ | async;
 
-      <ng-template #guest>
-        <ion-button routerLink="/login">
-          <ion-icon
-            slot="icon-only"
-            name="log-in-outline">
-          </ion-icon>
-        </ion-button>
-      </ng-template>
+      <ion-button [routerLink]="user ? '/favorites' : '/login'">
+        <ion-icon slot="icon-only" name="heart-outline"></ion-icon>
+      </ion-button>
+
+      <ion-button [routerLink]="user ? '/profile' : '/login'">
+        <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+      </ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
