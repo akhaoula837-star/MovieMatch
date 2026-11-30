@@ -1,13 +1,25 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>home</ion-title>
+
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>MovieMatch 🎬</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">home</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+
+  <h1>Discover Movies</h1>
+
+<p>Loading: {{ isLoading }}</p>
+<p>Number of movies: {{ movies.length }}</p>
+
+<div class="movies-grid">
+  <div class="movie-card" *ngFor="let movie of movies">
+    <img
+      [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
+      [alt]="movie.title"
+    />
+    <h2>{{ movie.title }}</h2>
+  </div>
+</div>
+
 </ion-content>
