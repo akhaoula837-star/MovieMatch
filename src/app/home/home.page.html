@@ -1,21 +1,45 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Blank </ion-title>
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>MovieMatch 🎬</ion-title>
+
+    <ion-buttons slot="end">
+      <ng-container *ngIf="authService.user$ | async; else guest">
+        <ion-button routerLink="/profile">
+          <ion-icon
+            slot="icon-only"
+            name="person-circle-outline">
+          </ion-icon>
+        </ion-button>
+      </ng-container>
+
+      <ng-template #guest>
+        <ion-button routerLink="/login">
+          <ion-icon
+            slot="icon-only"
+            name="log-in-outline">
+          </ion-icon>
+        </ion-button>
+      </ng-template>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
-    </p>
+  <h1>Discover Movies 🎥</h1>
+
+  <p *ngIf="isLoading">Loading movies...</p>
+
+  <p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div class="movies-grid">
+    <div class="movie-card" *ngFor="let movie of movies">
+      <img
+        [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
+        [alt]="movie.title"
+      />
+      <h2>{{ movie.title }}</h2>
+    </div>
   </div>
+
 </ion-content>
