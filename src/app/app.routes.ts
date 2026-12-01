@@ -11,7 +11,7 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
 
-  // Public pages
+  // Pages publiques
   {
     path: 'home',
     loadComponent: () =>
@@ -27,8 +27,15 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/register/register.page').then((m) => m.RegisterPage),
   },
+  {
+    path: 'movie-details/:id',
+    loadComponent: () =>
+      import('./pages/movie-details/movie-details.page').then(
+        (m) => m.MovieDetailsPage
+      ),
+  },
 
-  // Protected pages
+  // Pages réservées aux utilisateurs connectés
   {
     path: 'profile',
     canActivate: [authGuard],
@@ -39,14 +46,20 @@ export const routes: Routes = [
     path: 'favorites',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./pages/favorites/favorites.page').then((m) => m.FavoritesPage),
+      import('./pages/favorites/favorites.page').then(
+        (m) => m.FavoritesPage
+      ),
   },
   {
     path: 'matching',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./pages/matching/matching.page').then((m) => m.MatchingPage),
+      import('./pages/matching/matching.page').then(
+        (m) => m.MatchingPage
+      ),
   },
+
+  // Page réservée à l'administrateur
   {
     path: 'admin',
     canActivate: [adminGuard],
@@ -54,16 +67,7 @@ export const routes: Routes = [
       import('./pages/admin/admin.page').then((m) => m.AdminPage),
   },
 
-  // Movie details
-  {
-    path: 'movie-details/:id',
-    loadComponent: () =>
-      import('./pages/movie-details/movie-details.page').then(
-        (m) => m.MovieDetailsPage
-      ),
-  },
-
-  // Unknown routes
+  // Routes inconnues
   {
     path: '**',
     redirectTo: 'home',

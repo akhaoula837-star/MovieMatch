@@ -1,3 +1,4 @@
+
 import { provideHttpClient } from '@angular/common/http';
 import { bootstrapApplication } from '@angular/platform-browser';
 
@@ -30,13 +31,12 @@ bootstrapApplication(AppComponent, {
 
     provideIonicAngular(),
     provideHttpClient(),
+
     provideRouter(
       routes,
       withPreloading(PreloadAllModules),
       withComponentInputBinding()
     ),
-
-    provideHttpClient(),
 
     // Firebase App
     provideFirebaseApp(() => initializeApp(environment.firebase)),
