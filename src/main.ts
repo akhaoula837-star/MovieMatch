@@ -1,4 +1,4 @@
-
+import { provideHttpClient } from '@angular/common/http';
 import { bootstrapApplication } from '@angular/platform-browser';
 
 import {
@@ -29,7 +29,7 @@ bootstrapApplication(AppComponent, {
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
 
     provideIonicAngular(),
-
+    provideHttpClient(),
     provideRouter(
       routes,
       withPreloading(PreloadAllModules),
