@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Inscription</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-input label="Nom" labelPlacement="floating" type="text" formControlName="nom"></ion-input>
+    </ion-item>
+    @if (form.controls.nom.touched && form.controls.nom.invalid) {
+      <ion-text color="danger"><small>Nom obligatoire (2 caractères minimum)</small></ion-text>
+    }
+
+    <ion-item>
+      <ion-input label="Prénom" labelPlacement="floating" type="text" formControlName="prenom"></ion-input>
+    </ion-item>
+    @if (form.controls.prenom.touched && form.controls.prenom.invalid) {
+      <ion-text color="danger"><small>Prénom obligatoire (2 caractères minimum)</small></ion-text>
+    }
+
+    <ion-item>
+      <ion-input label="Âge" labelPlacement="floating" type="number" formControlName="age"></ion-input>
+    </ion-item>
+    @if (form.controls.age.touched && form.controls.age.invalid) {
+      <ion-text color="danger"><small>Âge invalide</small></ion-text>
+    }
+
+    <ion-item>
+      <ion-input label="Email" labelPlacement="floating" type="email" formControlName="email"></ion-input>
+    </ion-item>
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <ion-text color="danger"><small>Email invalide</small></ion-text>
+    }
+
+    <ion-item>
+      <ion-input label="Mot de passe" labelPlacement="floating" type="password" formControlName="password"></ion-input>
+    </ion-item>
+    @if (form.controls.password.touched && form.controls.password.invalid) {
+      <ion-text color="danger"><small>Minimum 6 caractères</small></ion-text>
+    }
+
+    <ion-item>
+      <ion-input label="Confirmer le mot de passe" labelPlacement="floating" type="password" formControlName="confirmPassword"></ion-input>
+    </ion-item>
+    @if (form.controls.confirmPassword.touched && form.hasError('passwordMismatch')) {
+      <ion-text color="danger"><small>Les mots de passe ne correspondent pas</small></ion-text>
+    }
+
+    @if (errorMessage) {
+      <ion-text color="danger"><p>{{ errorMessage }}</p></ion-text>
+    }
+
+    <ion-button expand="block" type="submit" [disabled]="loading">
+      {{ loading ? 'Inscription...' : "S'inscrire" }}
+    </ion-button>
+
+    <ion-button expand="block" fill="clear" routerLink="/login">
+      J'ai déjà un compte
+    </ion-button>
+  </form>
+</ion-content>
