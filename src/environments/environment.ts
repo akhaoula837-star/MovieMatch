@@ -4,15 +4,15 @@ export const environment = {
   production: false,
 
   // TMDB - P2
-  tmdbToken: 'COLLE_TON_TOKEN_TMDB_ICI',
+  tmdbToken: 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI3OWNmYWYzMGE4MzFkNDFhOGU1YzA2OTMwYmQ0NDYxZiIsIm5iZiI6MTc5NTk4NzI1OC44MDMsInN1YiI6IjZiMGM5NzNhYTg3ZTYxMmYzYmUyZWQ4OSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ._zabzX0Q7xYQx2HtVj19tW2V0iqW3N74vs858TmE17Y',
 
   // Firebase - P1
   firebase: {
-    apiKey: 'COLLE_TON_FIREBASE_API_KEY_ICI',
-    authDomain: 'COLLE_TON_FIREBASE_AUTH_DOMAIN_ICI',
-    projectId: 'COLLE_TON_FIREBASE_PROJECT_ID_ICI',
-    storageBucket: 'COLLE_TON_FIREBASE_STORAGE_BUCKET_ICI',
-    messagingSenderId: 'COLLE_TON_FIREBASE_MESSAGING_SENDER_ID_ICI',
-    appId: 'COLLE_TON_FIREBASE_APP_ID_ICI'
+    apiKey: "AIzaSyAY3vHto62VcoZIrjq-MI7sIVkRZsPd6PE",
+    authDomain: "moviematch-2ed53.firebaseapp.com",
+    projectId: "moviematch-2ed53",
+    storageBucket: "moviematch-2ed53.firebasestorage.app",
+    messagingSenderId: "157998925289",
+    appId: "1:157998925289:web:31dd4a75a6f00c86a9b778"
   }
 };

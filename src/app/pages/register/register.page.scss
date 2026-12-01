@@ -1,0 +1,127 @@
+
+:host {
+  --background: #0b0b14;
+}
+
+ion-content {
+  --background: linear-gradient(
+    145deg,
+    #0b0b14 0%,
+    #151329 55%,
+    #211638 100%
+  );
+}
+
+ion-header {
+  box-shadow: none;
+
+  ion-toolbar {
+    --background: transparent;
+    --color: #ffffff;
+    --border-style: none;
+    text-align: center;
+
+    ion-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+  }
+}
+
+form {
+  width: 100%;
+  max-width: 460px;
+  margin: 25px auto 35px;
+  padding: 30px 25px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+
+  &::before {
+    content: 'CREATE YOUR ACCOUNT';
+    display: block;
+    color: #a78bfa;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  &::after {
+    content: 'Rejoignez MovieMatch et découvrez votre prochain film préféré.';
+    display: block;
+    color: #a5a5b5;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 25px;
+  }
+}
+
+ion-item {
+  --background: rgba(255, 255, 255, 0.055);
+  --color: #ffffff;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --highlight-color-focused: #a78bfa;
+  --padding-start: 14px;
+  --inner-padding-end: 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 13px;
+  margin-bottom: 14px;
+
+  ion-input {
+    --color: #ffffff;
+    --placeholder-color: #88889b;
+    --highlight-color-focused: #a78bfa;
+    font-size: 14px;
+  }
+}
+
+ion-text {
+  display: block;
+  margin: -8px 0 13px 8px;
+
+  small,
+  p {
+    color: #ff6b81;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+ion-button[type='submit'] {
+  --background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  --background-hover: #7c3aed;
+  --color: #ffffff;
+  --border-radius: 13px;
+  --box-shadow: 0 8px 22px rgba(139, 92, 246, 0.3);
+
+  height: 50px;
+  margin-top: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: none;
+}
+
+ion-button[fill='clear'] {
+  --color: #c4b5fd;
+  font-size: 13px;
+  margin-top: 7px;
+  text-transform: none;
+}
+
+ion-button:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 480px) {
+  form {
+    margin-top: 15px;
+    padding: 25px 18px;
+  }
+}

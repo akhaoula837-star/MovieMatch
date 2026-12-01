@@ -12,7 +12,11 @@ import {
   IonIcon
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { personCircleOutline, logInOutline } from 'ionicons/icons';
+import {
+  personCircleOutline,
+  logInOutline,
+  heartOutline
+} from 'ionicons/icons';
 import { MovieService, MovieItem } from '../../services/movie';
 import { AuthService } from '../../core/services/auth.service';
 import { finalize } from 'rxjs';
@@ -41,8 +45,7 @@ export class HomePage implements OnInit {
     private movieService: MovieService,
     public authService: AuthService
   ) {
-    addIcons({ personCircleOutline, logInOutline });
-  }
+addIcons({ personCircleOutline, logInOutline, heartOutline });  }
   ngOnInit() {
     this.loadPopularMovies();
   }
