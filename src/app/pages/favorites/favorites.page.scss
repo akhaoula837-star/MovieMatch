@@ -1,0 +1,39 @@
+.center {
+  text-align: center;
+  margin-top: 48px;
+}
+
+.empty-icon {
+  font-size: 72px;
+  color: var(--ion-color-medium);
+}
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.movie-card {
+  img {
+    width: 100%;
+    border-radius: 8px;
+  }
+  h2 {
+    font-size: 14px;
+    margin: 8px 0;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+.no-poster {
+  aspect-ratio: 2 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ion-color-light);
+  border-radius: 8px;
+}
