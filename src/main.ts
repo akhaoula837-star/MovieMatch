@@ -1,4 +1,5 @@
 
+import { provideHttpClient } from '@angular/common/http';
 import { bootstrapApplication } from '@angular/platform-browser';
 
 import {
@@ -10,8 +11,6 @@ import {
 } from '@angular/router';
 
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
-
-import { provideHttpClient } from '@angular/common/http';
 
 import { provideFirebaseApp } from '@angular/fire/app';
 import { initializeApp } from 'firebase/app';
@@ -31,14 +30,13 @@ bootstrapApplication(AppComponent, {
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
 
     provideIonicAngular(),
+    provideHttpClient(),
 
     provideRouter(
       routes,
       withPreloading(PreloadAllModules),
       withComponentInputBinding()
     ),
-
-    provideHttpClient(),
 
     // Firebase App
     provideFirebaseApp(() => initializeApp(environment.firebase)),
