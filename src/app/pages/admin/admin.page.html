@@ -1,0 +1,146 @@
+
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Administration MovieMatch</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="admin-container">
+
+    <h1>Tableau de bord administrateur</h1>
+
+    <p>Gérez les utilisateurs et les films de MovieMatch.</p>
+
+    <!-- Messages -->
+    <ion-text color="danger" *ngIf="errorMessage">
+      <p>{{ errorMessage }}</p>
+    </ion-text>
+
+    <ion-text color="success" *ngIf="successMessage">
+      <p>{{ successMessage }}</p>
+    </ion-text>
+
+    <!-- Gestion des utilisateurs -->
+    <section class="admin-section">
+
+      <h2>Gestion des utilisateurs</h2>
+
+      <ion-button
+        (click)="loadUsers()"
+        [disabled]="loading">
+        Actualiser la liste
+      </ion-button>
+
+      <p *ngIf="loading">Chargement des utilisateurs...</p>
+
+      <ion-list *ngIf="!loading">
+
+        <ion-item *ngFor="let user of users">
+
+          <div class="user-info">
+            <h3>{{ user.prenom }} {{ user.nom }}</h3>
+            <p>{{ user.email }}</p>
+            <p>Rôle : {{ user.role }}</p>
+
+            <p>
+              Statut :
+              {{ user.isActive ? 'Actif' : 'Désactivé' }}
+            </p>
+          </div>
+
+          <ion-button
+            slot="end"
+            [color]="user.isActive ? 'danger' : 'success'"
+            [disabled]="user.role === 'admin'"
+            (click)="toggleUserStatus(user)">
+
+            {{ user.isActive ? 'Désactiver' : 'Activer' }}
+
+          </ion-button>
+
+        </ion-item>
+
+      </ion-list>
+
+      <p *ngIf="!loading && users.length === 0">
+        Aucun utilisateur trouvé.
+      </p>
+
+    </section>
+
+    <!-- Ajouter un film -->
+    <section class="admin-section">
+
+      <h2>Ajouter un film</h2>
+
+      <ion-list>
+
+        <ion-item>
+          <ion-input
+            label="ID du film"
+            type="number"
+            [(ngModel)]="movieForm.id">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input
+            label="Titre"
+            [(ngModel)]="movieForm.title">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-textarea
+            label="Description"
+            [(ngModel)]="movieForm.overview">
+          </ion-textarea>
+        </ion-item>
+
+        <ion-item>
+          <ion-input
+            label="Date de sortie"
+            type="date"
+            [(ngModel)]="movieForm.releaseDate">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input
+            label="IDs des genres (ex : 28, 12)"
+            [(ngModel)]="movieForm.genreIds">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input
+            label="IDs des acteurs (ex : 1, 2)"
+            [(ngModel)]="movieForm.actorIds">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input
+            label="Chemin de l'affiche"
+            [(ngModel)]="movieForm.posterPath">
+          </ion-input>
+        </ion-item>
+
+      </ion-list>
+
+      <ion-button
+        expand="block"
+        (click)="addMovie()"
+        [disabled]="savingMovie">
+
+        {{ savingMovie ? 'Ajout en cours...' : 'Ajouter le film' }}
+
+      </ion-button>
+
+    </section>
+
+  </div>
+
+</ion-content>
