@@ -16,7 +16,8 @@
     "test": "npm run test:unit && npm run test:e2e",
     "test:unit": "ng test --no-watch",
     "test:unit:watch": "ng test --watch",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:rules": "node firestore.rules.test.mjs"
   },
   "private": true,
   "dependencies": {
@@ -44,6 +45,7 @@
     "@angular/compiler-cli": "22.3.0",
     "@angular/language-service": "22.3.0",
     "@capacitor/cli": "8.6.3",
+    "@firebase/rules-unit-testing": "^5.0.2",
     "@ionic/angular-toolkit": "^13.0.0",
     "@ionic/eslint-config": "^0.5.0",
     "@ionic/prettier-config": "^4.0.0",
