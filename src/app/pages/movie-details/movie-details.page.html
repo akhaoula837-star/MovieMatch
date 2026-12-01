@@ -1,13 +1,129 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>movie-details</ion-title>
+
+<ion-header>
+  <ion-toolbar color="dark">
+
+    <ion-buttons slot="start">
+      <ion-button routerLink="/home">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>Movie Details 🎬</ion-title>
+
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">movie-details</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+
+  <!-- Loading -->
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading movie details...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="error-container" *ngIf="errorMessage && !isLoading">
+    <h2>Oops!</h2>
+    <p>{{ errorMessage }}</p>
+
+    <ion-button routerLink="/home">
+      Back to Home
+    </ion-button>
+  </div>
+
+  <!-- Movie details -->
+  <div class="movie-details" *ngIf="movie && !isLoading">
+
+    <!-- Backdrop -->
+    <div
+      class="backdrop"
+      [style.backgroundImage]="'linear-gradient(to bottom, rgba(11,11,20,0.3), #0b0b14), url(' + backdropUrl + ')'"
+    ></div>
+
+    <div class="details-container">
+
+      <!-- Poster -->
+      <div class="poster-container">
+        <img
+          [src]="posterUrl"
+          [alt]="movie.title"
+        />
+      </div>
+
+      <!-- Information -->
+      <div class="movie-info">
+
+        <h1>{{ movie.title }}</h1>
+
+        <p class="tagline" *ngIf="movie.tagline">
+          "{{ movie.tagline }}"
+        </p>
+
+        <div class="rating">
+          <span>⭐</span>
+          <strong>{{ movie.vote_average | number:'1.1-1' }}/10</strong>
+          <span class="votes">
+            ({{ movie.vote_count }} votes)
+          </span>
+        </div>
+
+        <div class="metadata">
+          <span *ngIf="movie.release_date">
+            📅 {{ movie.release_date }}
+          </span>
+
+          <span *ngIf="movie.runtime">
+            ⏱ {{ movie.runtime }} min
+          </span>
+
+          <span *ngIf="movie.status">
+            {{ movie.status }}
+          </span>
+        </div>
+
+        <div class="genres">
+          {{ genres }}
+        </div>
+
+        <h2>Overview</h2>
+
+        <p class="overview">
+          {{ movie.overview || 'No description available.' }}
+        </p>
+
+        <div class="movie-extra" *ngIf="movie.original_language">
+          <p>
+            <strong>Language:</strong>
+            {{ movie.original_language | uppercase }}
+          </p>
+
+          <p *ngIf="movie.budget">
+            <strong>Budget:</strong>
+            {{ movie.budget | currency:'USD':'symbol':'1.0-0' }}
+          </p>
+
+          <p *ngIf="movie.revenue">
+            <strong>Revenue:</strong>
+            {{ movie.revenue | currency:'USD':'symbol':'1.0-0' }}
+          </p>
+        </div>
+
+        <ion-button class="favorite-button" expand="block" disabled="true">
+          <ion-icon slot="start" name="heart-outline"></ion-icon>
+          Add to Favorites
+        </ion-button>
+
+        <ion-button
+          class="back-button"
+          expand="block"
+          fill="outline"
+          routerLink="/home"
+        >
+          Back to Movies
+        </ion-button>
+
+      </div>
+    </div>
+  </div>
+
 </ion-content>
