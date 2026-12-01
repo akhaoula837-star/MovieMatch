@@ -1,5 +1,5 @@
 
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, Injector, runInInjectionContext } from '@angular/core';
 
 import {
   Firestore,
@@ -20,6 +20,7 @@ import { Favorite } from '../../models/favorite.model';
 export class FavoriteService {
 
   private firestore = inject(Firestore);
+  private injector = inject(Injector);
 
   // Ajouter un film aux favoris
   async addFavorite(
@@ -28,49 +29,61 @@ export class FavoriteService {
     source: 'tmdb' | 'admin'
   ): Promise<void> {
 
-    const favoriteId = `${userId}_${source}_${movieId}`;
+    return runInInjectionContext(this.injector, async () => {
 
-    const favorite: Favorite = {
-      id: favoriteId,
-      userId: userId,
-      movieId: movieId,
-      source: source,
-      addedAt: new Date()
-    };
+      const favoriteId = `${userId}_${source}_${movieId}`;
 
-    const favoriteRef = doc(
-      this.firestore,
-      `favorites/${favoriteId}`
-    );
+      const favorite: Favorite = {
+        id: favoriteId,
+        userId,
+        movieId,
+        source,
+        addedAt: new Date()
+      };
 
-    await setDoc(favoriteRef, favorite);
+      const favoriteRef = doc(
+        this.firestore,
+        `favorites/${favoriteId}`
+      );
+
+      await setDoc(favoriteRef, favorite);
+    });
   }
 
   // Récupérer les favoris d'un utilisateur
   async getUserFavorites(userId: string): Promise<Favorite[]> {
 
-    const favoritesRef = collection(this.firestore, 'favorites');
+    return runInInjectionContext(this.injector, async () => {
 
-    const favoritesQuery = query(
-      favoritesRef,
-      where('userId', '==', userId)
-    );
+      const favoritesRef = collection(
+        this.firestore,
+        'favorites'
+      );
 
-    const snapshot = await getDocs(favoritesQuery);
+      const favoritesQuery = query(
+        favoritesRef,
+        where('userId', '==', userId)
+      );
 
-    return snapshot.docs.map(document =>
-      document.data() as Favorite
-    );
+      const snapshot = await getDocs(favoritesQuery);
+
+      return snapshot.docs.map(document =>
+        document.data() as Favorite
+      );
+    });
   }
 
   // Supprimer un favori
   async removeFavorite(favoriteId: string): Promise<void> {
 
-    const favoriteRef = doc(
-      this.firestore,
-      `favorites/${favoriteId}`
-    );
+    return runInInjectionContext(this.injector, async () => {
 
-    await deleteDoc(favoriteRef);
+      const favoriteRef = doc(
+        this.firestore,
+        `favorites/${favoriteId}`
+      );
+
+      await deleteDoc(favoriteRef);
+    });
   }
 }

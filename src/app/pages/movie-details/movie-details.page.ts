@@ -2,6 +2,10 @@
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { AuthService } from '../../core/services/auth.service';
+import { FavoriteService } from '../../core/services/favorite.service';
+import { Router } from '@angular/router';
 
 import {
   IonContent,
@@ -46,6 +50,14 @@ export class MovieDetailsPage implements OnInit {
   private route = inject(ActivatedRoute);
   private movieService = inject(MovieService);
 private cdr = inject(ChangeDetectorRef);
+private authService = inject(AuthService);
+private favoriteService = inject(FavoriteService);
+private router = inject(Router);
+
+isFavorite = false;
+isAddingFavorite = false;
+favoriteMessage = '';
+
   movie: any = null;
   isLoading = false;
   errorMessage = '';
@@ -112,5 +124,57 @@ get genres(): string {
   return this.movie?.genres
     ?.map((genre: any) => genre.name)
     .join(' • ') || 'Non spécifié';
+}
+async checkIfFavorite(movieId: number): Promise<void> {
+  try {
+    const user = await firstValueFrom(this.authService.user$);
+
+    if (!user) {
+      this.isFavorite = false;
+      return;
+    }
+
+    const favorites = await this.favoriteService.getUserFavorites(user.uid);
+
+    this.isFavorite = favorites.some(
+      favorite =>
+        favorite.movieId === movieId &&
+        favorite.source === 'tmdb'
+    );
+
+  } catch (error) {
+    console.error('Check favorite error:', error);
+  }
+}
+
+async addToFavorites(): Promise<void> {
+  if (!this.movie || this.isAddingFavorite) return;
+
+  try {
+    this.isAddingFavorite = true;
+    this.favoriteMessage = '';
+
+    const user = await firstValueFrom(this.authService.user$);
+
+    if (!user) {
+      await this.router.navigate(['/login']);
+      return;
+    }
+
+    await this.favoriteService.addFavorite(
+      user.uid,
+      this.movie.id,
+      'tmdb'
+    );
+
+    this.isFavorite = true;
+    this.favoriteMessage = 'Film ajouté à vos favoris ! ❤️';
+
+  } catch (error) {
+    console.error('Add favorite error:', error);
+    this.favoriteMessage = 'Impossible d’ajouter ce film aux favoris.';
+  } finally {
+    this.isAddingFavorite = false;
+  }
 }
 }

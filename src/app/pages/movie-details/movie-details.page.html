@@ -108,10 +108,32 @@
           </p>
         </div>
 
-        <ion-button class="favorite-button" expand="block" disabled="true">
-          <ion-icon slot="start" name="heart-outline"></ion-icon>
-          Add to Favorites
-        </ion-button>
+       <ion-button
+  class="favorite-button"
+  expand="block"
+  [disabled]="isFavorite || isAddingFavorite"
+  (click)="addToFavorites()"
+>
+  <ion-icon
+    slot="start"
+    [name]="isFavorite ? 'heart' : 'heart-outline'"
+  ></ion-icon>
+
+  @if (isAddingFavorite) {
+    Adding...
+  } @else if (isFavorite) {
+    Added to Favorites
+  } @else {
+    Add to Favorites
+  }
+</ion-button>
+
+<p
+  *ngIf="favoriteMessage"
+  class="favorite-message"
+>
+  {{ favoriteMessage }}
+</p>
 
         <ion-button
           class="back-button"
