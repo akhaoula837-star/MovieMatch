@@ -20,11 +20,12 @@
 
   <h1>Discover Movies</h1>
 
-  <p>Loading: {{ isLoading }}</p>
-  <p>Number of movies: {{ movies.length }}</p>
-
   <div class="movies-grid">
-    <div class="movie-card" *ngFor="let movie of movies">
+<div
+  class="movie-card"
+  *ngFor="let movie of movies"
+  [routerLink]="['/movie-details', movie.id]"
+>
       <img
         [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
         [alt]="movie.title"

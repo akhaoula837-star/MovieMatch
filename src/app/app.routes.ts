@@ -27,13 +27,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/register/register.page').then((m) => m.RegisterPage),
   },
-  {
-    path: 'movie-details/:id',
-    loadComponent: () =>
-      import('./pages/movie-details/movie-details.page').then(
-        (m) => m.MovieDetailsPage
-      ),
-  },
+ {
+  path: 'movie-details/:id',
+  loadComponent: () =>
+    import('./pages/movie-details/movie-details.page')
+      .then((m) => m.MovieDetailsPage),
+},
 
   // Pages réservées aux utilisateurs connectés
   {
