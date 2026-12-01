@@ -50,8 +50,7 @@ export class MovieService {
   private apiUrl = 'https://api.themoviedb.org/3';
 
   private headers = new HttpHeaders({
-    Authorization: `Bearer ${environment.tmdbToken}`,
-    accept: 'application/json'
+Authorization: `Bearer ${environment.tmdbToken}`,    accept: 'application/json'
   });
 
   constructor(private http: HttpClient) {}

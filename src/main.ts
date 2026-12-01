@@ -11,8 +11,6 @@ import {
 
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
 
-import { provideHttpClient } from '@angular/common/http';
-
 import { provideFirebaseApp } from '@angular/fire/app';
 import { initializeApp } from 'firebase/app';
 
