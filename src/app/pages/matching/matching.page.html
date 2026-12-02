@@ -1,13 +1,114 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>matching</ion-title>
+
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Movie Matching 🎬</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">matching</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+
+  <div class="matching-container">
+
+    <div class="hero-section">
+      <div class="hero-icon">
+        <ion-icon name="heart-half-outline"></ion-icon>
+      </div>
+
+      <h1>Find Your Movie Match</h1>
+      <p>
+        Discover people who share your passion for movies.
+        Your next favorite movie partner is waiting!
+      </p>
+    </div>
+
+    <div class="section-card">
+      <h2>
+        <ion-icon name="film-outline"></ion-icon>
+        How it works
+      </h2>
+
+      <p>
+        We compare your favorite movies and genres to find
+        users with similar cinematic tastes.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <ion-icon name="heart-outline"></ion-icon>
+          <span>Add your favorite movies</span>
+        </div>
+
+        <div class="step">
+          <ion-icon name="search-outline"></ion-icon>
+          <span>Find users with similar tastes</span>
+        </div>
+
+        <div class="step">
+          <ion-icon name="people-outline"></ion-icon>
+          <span>Discover your movie match</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card action-card">
+      <div class="action-icon">
+        <ion-icon name="sparkles-outline"></ion-icon>
+      </div>
+
+      <h2>Ready to find your match?</h2>
+
+      <p>
+        Let MovieMatch find people who love the same movies as you.
+      </p>
+
+      <ion-button
+        expand="block"
+        class="match-button"
+        [disabled]="isLoading"
+        (click)="findMatches()">
+
+        <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+
+        <span *ngIf="!isLoading">
+          <ion-icon slot="start" name="heart"></ion-icon>
+          Find My Match
+        </span>
+      </ion-button>
+
+      <p class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+    </div>
+
+    <div class="results-section" *ngIf="matches.length > 0">
+      <h2> Your Movie Matches 💜 </h2>
+
+      <div class="match-card" *ngFor="let match of matches">
+        <div class="match-avatar">
+          <ion-icon name="person-circle-outline"></ion-icon>
+        </div>
+
+        <div class="match-info">
+          <h3>{{ match.prenom }} {{ match.nom }}</h3>
+          <p>{{ match.email }}</p>
+
+          <div class="match-score">
+            <ion-icon name="heart"></ion-icon>
+            {{ match.score }}% compatibility
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-results" *ngIf="hasSearched && matches.length === 0">
+      <ion-icon name="sad-outline"></ion-icon>
+      <h3>No matches found</h3>
+      <p>Try adding more favorite movies to improve your results.</p>
+    </div>
+
+  </div>
+
 </ion-content>
