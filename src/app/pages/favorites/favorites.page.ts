@@ -5,6 +5,7 @@ import {
   IonBackButton, IonButton, IonButtons, IonContent, IonHeader,
   IonIcon, IonSpinner, IonTitle, IonToolbar,
 } from '@ionic/angular';
+import { heartHalfOutline } from 'ionicons/icons';
 import { addIcons } from 'ionicons';
 import { trashOutline, heartOutline } from 'ionicons/icons';
 import { AuthService } from '../../core/services/auth.service';
@@ -32,9 +33,13 @@ export class FavoritesPage {
   // movieId (TMDB) -> id du document favori dans Firestore
   private favoriteIds = new Map<number, string>();
 
-  constructor() {
-    addIcons({ trashOutline, heartOutline });
-  }
+ constructor() {
+  addIcons({
+    trashOutline,
+    heartOutline,
+    heartHalfOutline
+  });
+}
 
   ionViewWillEnter() {
     this.load();
@@ -81,4 +86,5 @@ export class FavoritesPage {
       this.errorMessage.set('Suppression impossible.');
     }
   }
+
 }

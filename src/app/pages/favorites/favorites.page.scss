@@ -95,3 +95,10 @@ ion-button {
 ion-spinner {
   color: #a78bfa;
 }
+.matching-button {
+  --background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  --color: #ffffff;
+  --border-radius: 13px;
+  font-weight: 700;
+  margin: 10px 0 22px;
+}

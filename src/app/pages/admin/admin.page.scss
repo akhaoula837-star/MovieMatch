@@ -1,83 +1,198 @@
 
-.admin-container {
-  padding: 20px;
-  max-width: 1100px;
-  margin: auto;
+ion-content {
+  --background: linear-gradient(
+    135deg,
+    #0b0b14 0%,
+    #151329 55%,
+    #211638 100%
+  );
+  --color: #ffffff;
 }
 
-h1 {
-  font-size: 26px;
+ion-toolbar {
+  --background: #151329;
+  --color: #ffffff;
+}
+
+ion-title {
   font-weight: 700;
-  margin-bottom: 8px;
-  color: var(--ion-color-dark);
+  letter-spacing: 0.5px;
 }
 
-h2 {
-  font-size: 21px;
-  font-weight: 600;
-  margin-bottom: 18px;
-  color: var(--ion-color-primary);
+.admin-container {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 20px 15px 40px;
+
+  > h1 {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 800;
+    margin: 15px 0 10px;
+  }
+
+  > p {
+    color: #c4b5fd;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+  }
 }
 
-.admin-container > p {
-  color: var(--ion-color-medium);
-  margin-bottom: 25px;
+/* Messages */
+ion-text {
+  display: block;
+  margin: 12px 0;
+
+  p {
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  &[color="danger"] p {
+    background: rgba(220, 53, 69, 0.12);
+    border: 1px solid rgba(220, 53, 69, 0.3);
+  }
+
+  &[color="success"] p {
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+  }
 }
 
+/* Sections */
 .admin-section {
-  background: var(--ion-item-background, #fff);
-  border-radius: 12px;
-  padding: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 20px;
+  padding: 22px;
   margin: 20px 0;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.08);
+
+  h2 {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+  }
+
+  > p {
+    color: #c4b5fd;
+    font-size: 14px;
+  }
+}
+
+/* User list */
+.admin-section ion-list {
+  background: transparent;
+  padding: 0;
+}
+
+.admin-section ion-item {
+  --background: rgba(255, 255, 255, 0.04);
+  --color: #ffffff;
+  --border-color: rgba(167, 139, 250, 0.15);
+  --padding-start: 14px;
+  --inner-padding-end: 10px;
+  --border-radius: 13px;
+
+  margin-bottom: 10px;
+  border: 1px solid rgba(167, 139, 250, 0.12);
+  border-radius: 13px;
 }
 
 .user-info {
-  padding: 10px 0;
-  flex: 1;
+  padding: 12px 0;
+  min-width: 0;
+
+  h3 {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  p {
+    color: #c4b5fd;
+    font-size: 13px;
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+  }
 }
 
-.user-info h3 {
-  font-size: 16px;
+/* Form inputs */
+.admin-section ion-input,
+.admin-section ion-textarea {
+  --color: #ffffff;
+  --placeholder-color: #a78bfa;
+  --highlight-color-focused: #a78bfa;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+}
+
+.admin-section ion-item:focus-within {
+  --border-color: #8b5cf6;
+}
+
+/* Buttons */
+.admin-container ion-button {
+  --border-radius: 12px;
   font-weight: 600;
-  margin-bottom: 5px;
-}
-
-.user-info p {
-  font-size: 13px;
-  color: var(--ion-color-medium);
-  margin: 4px 0;
-}
-
-ion-list {
-  margin: 15px 0;
-  background: transparent;
-}
-
-ion-item {
-  --border-color: var(--ion-color-light);
-  --padding-start: 10px;
-}
-
-ion-button {
   margin-top: 12px;
 }
 
-ion-text p {
-  font-weight: 500;
-  margin: 12px 0;
+.admin-section > ion-button[expand="block"] {
+  --background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  --color: #ffffff;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
 }
 
-@media (max-width: 576px) {
+.admin-section ion-button[color="danger"] {
+  --background: rgba(220, 53, 69, 0.15);
+  --color: #ff8a8a;
+  --border-color: rgba(220, 53, 69, 0.4);
+}
+
+.admin-section ion-button[color="success"] {
+  --background: rgba(34, 197, 94, 0.15);
+  --color: #86efac;
+  --border-color: rgba(34, 197, 94, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
   .admin-container {
-    padding: 12px;
+    padding: 15px 10px 30px;
+
+    > h1 {
+      font-size: 22px;
+    }
   }
 
   .admin-section {
-    padding: 14px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .admin-section h2 {
+    font-size: 18px;
   }
 
   .user-info h3 {
     font-size: 14px;
+  }
+
+  .user-info p {
+    font-size: 12px;
+  }
+
+  .admin-section ion-item ion-button {
+    font-size: 11px;
+    min-width: 85px;
   }
 }
