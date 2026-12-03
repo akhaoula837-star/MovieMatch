@@ -22,16 +22,21 @@ export class AdminService {
   private injector = inject(Injector);
 
   // Récupérer tous les utilisateurs
-  async getAllUsers(): Promise<User[]> {
+ async getAllUsers(): Promise<User[]> {
 
-    return runInInjectionContext(this.injector, () => {
-      const usersRef = collection(this.firestore, 'users');
+  return runInInjectionContext(this.injector, async () => {
 
-      return getDocs(usersRef).then(snapshot =>
-        snapshot.docs.map(document => document.data() as User)
-      );
-    });
-  }
+    const usersRef = collection(this.firestore, 'users');
+
+    const snapshot = await getDocs(usersRef);
+
+    return snapshot.docs.map(document => ({
+      ...document.data(),
+      uid: document.id
+    } as User));
+
+  });
+}
 
   // Désactiver ou réactiver un compte
   async updateUserStatus(uid: string, isActive: boolean): Promise<void> {
