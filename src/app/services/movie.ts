@@ -41,6 +41,14 @@ export interface MovieDetails {
     name: string;
   }[];
 }
+export interface MovieCredits {
+  id: number;
+  cast: {
+    id: number;
+    name: string;
+    character: string;
+  }[];
+}
 
 @Injectable({
   providedIn: 'root'
@@ -112,5 +120,14 @@ Authorization: `Bearer ${environment.tmdbToken}`,    accept: 'application/json'
       }
     );
   }
+  // Récupérer les acteurs d'un film
+getMovieCredits(movieId: number): Observable<MovieCredits> {
+  return this.http.get<MovieCredits>(
+    `${this.apiUrl}/movie/${movieId}/credits`,
+    {
+      headers: this.headers
+    }
+  );
+}
 
 }

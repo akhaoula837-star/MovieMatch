@@ -4,34 +4,29 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Vérifier si l'utilisateur est connecté
     function isSignedIn() {
       return request.auth != null;
     }
 
-    // Vérifier si l'utilisateur possède un compte actif
     function isActiveUser() {
       return isSignedIn()
         && exists(/databases/$(database)/documents/users/$(request.auth.uid))
         && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isActive == true;
     }
 
-    // Vérifier si l'utilisateur est administrateur actif
     function isAdmin() {
       return isActiveUser()
         && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
     }
 
-    // COLLECTION USERS
+    // USERS
     match /users/{uid} {
 
-      // Consulter son propre profil ou consulter tous les profils en tant qu'admin
       allow get: if isSignedIn()
         && (request.auth.uid == uid || isAdmin());
 
       allow list: if isAdmin();
 
-      // Création du profil : rôle user obligatoire
       allow create: if isSignedIn()
         && request.auth.uid == uid
         && request.resource.data.keys().hasAll([
@@ -51,32 +46,28 @@ service cloud.firestore {
         && request.resource.data.age is int
         && request.resource.data.createdAt is timestamp;
 
-      // Modifier son profil personnel ou son statut en tant qu'admin
       allow update: if (
         isActiveUser()
         && request.auth.uid == uid
         && request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(['nom', 'prenom', 'age'])
       ) || (
-   isAdmin()
-&& request.auth.uid != uid
-&& request.resource.data.diff(resource.data).affectedKeys()
+        isAdmin()
+        && request.auth.uid != uid
+        && request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(['isActive'])
         && request.resource.data.isActive is bool
       );
 
-      // Interdire la suppression des profils
       allow delete: if false;
     }
 
-    // COLLECTION FAVORITES
+    // FAVORITES
     match /favorites/{favoriteId} {
 
-      // Consulter uniquement ses propres favoris
       allow read: if isActiveUser()
         && resource.data.userId == request.auth.uid;
 
-      // Ajouter un favori
       allow create: if isActiveUser()
         && request.resource.data.keys().hasAll([
           'id', 'userId', 'movieId', 'source', 'addedAt'
@@ -89,25 +80,21 @@ service cloud.firestore {
         && request.resource.data.source in ['tmdb', 'admin']
         && request.resource.data.addedAt is timestamp;
 
-      // Mise à jour limitée à la date d'ajout
       allow update: if isActiveUser()
         && resource.data.userId == request.auth.uid
         && request.resource.data.userId == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(['addedAt']);
 
-      // Supprimer uniquement ses propres favoris
       allow delete: if isActiveUser()
         && resource.data.userId == request.auth.uid;
     }
 
-    // COLLECTION MOVIES
+    // MOVIES
     match /movies/{movieId} {
 
-      // Les utilisateurs actifs peuvent consulter les films
       allow read: if isActiveUser();
 
-      // Vérifier les données d'un nouveau film
       function validMovie() {
         return request.resource.data.keys().hasAll([
           'id', 'title', 'overview', 'releaseDate',
@@ -130,12 +117,67 @@ service cloud.firestore {
         && request.resource.data.createdAt is timestamp;
       }
 
-      // Seul l'administrateur peut ajouter ou modifier des films
       allow create: if isAdmin() && validMovie();
-
-allow update: if isAdmin() && validMovie();
-
-allow delete: if isAdmin();
+      allow update: if isAdmin() && validMovie();
+      allow delete: if isAdmin();
     }
-  }
+
+   
+match /matchingProfiles/{uid} {
+
+  // Les utilisateurs actifs peuvent lire uniquement les profils actifs
+  allow get, list: if isActiveUser()
+    && resource.data.isActive == true;
+
+  // Un utilisateur peut créer uniquement son propre profil
+  allow create: if isActiveUser()
+    && request.auth.uid == uid
+    && request.resource.data.userId == uid
+    && request.resource.data.isActive == true
+    && request.resource.data.keys().hasAll([
+      'userId', 'nom', 'prenom',
+      'favoriteMovieIds', 'genreIds',
+      'actorIds', 'favoriteYears',
+      'isActive', 'updatedAt'
+    ])
+    && request.resource.data.keys().hasOnly([
+      'userId', 'nom', 'prenom',
+      'favoriteMovieIds', 'genreIds',
+      'actorIds', 'favoriteYears',
+      'isActive', 'updatedAt'
+    ])
+    && request.resource.data.nom is string
+    && request.resource.data.prenom is string
+    && request.resource.data.favoriteMovieIds is list
+    && request.resource.data.genreIds is list
+    && request.resource.data.actorIds is list
+    && request.resource.data.favoriteYears is list
+    && request.resource.data.updatedAt is timestamp;
+
+  // Un utilisateur peut modifier ses préférences,
+  // mais pas son statut isActive
+  allow update: if (
+    isActiveUser()
+    && request.auth.uid == uid
+    && request.resource.data.userId == uid
+    && request.resource.data.isActive == resource.data.isActive
+    && request.resource.data.diff(resource.data)
+      .affectedKeys()
+      .hasOnly([
+        'nom', 'prenom',
+        'favoriteMovieIds', 'genreIds',
+        'actorIds', 'favoriteYears', 'updatedAt'
+      ])
+  ) || (
+    // Seul l'administrateur peut modifier le statut
+    isAdmin()
+    && request.resource.data.diff(resource.data)
+      .affectedKeys()
+      .hasOnly(['isActive'])
+    && request.resource.data.isActive is bool
+  );
+
+  allow delete: if false;
+}
+}
 }

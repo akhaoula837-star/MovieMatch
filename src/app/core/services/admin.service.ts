@@ -5,6 +5,7 @@ import {
   Firestore,
   collection,
   getDocs,
+  getDoc,
   doc,
   updateDoc,
   setDoc
@@ -39,16 +40,34 @@ export class AdminService {
 }
 
   // Désactiver ou réactiver un compte
+ 
+  // Désactiver ou réactiver un compte et son profil Matching
   async updateUserStatus(uid: string, isActive: boolean): Promise<void> {
 
-    return runInInjectionContext(this.injector, () => {
+    return runInInjectionContext(this.injector, async () => {
+
+      // Mettre à jour le compte utilisateur
       const userRef = doc(this.firestore, `users/${uid}`);
 
-      return updateDoc(userRef, {
+      await updateDoc(userRef, {
         isActive: isActive
       });
+
+      // Vérifier si le profil Matching existe
+      const matchingRef = doc(this.firestore, `matchingProfiles/${uid}`);
+
+      const matchingSnapshot = await getDoc(matchingRef);
+
+      // Mettre à jour son statut s'il existe
+      if (matchingSnapshot.exists()) {
+        await updateDoc(matchingRef, {
+          isActive: isActive
+        });
+      }
+
     });
   }
+
 
   // Ajouter un film dans Firestore
   async addMovie(movie: Movie): Promise<void> {

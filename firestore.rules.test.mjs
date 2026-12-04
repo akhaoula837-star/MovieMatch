@@ -14,7 +14,9 @@ import {
   updateDoc,
   deleteDoc,
   collection,
-  getDocs
+  getDocs,
+   query,
+  where
 } from 'firebase/firestore';
 
 const testEnv = await initializeTestEnvironment({
@@ -140,6 +142,83 @@ try {
     })
   );
   console.log('OK 9 - Ajout de film par utilisateur refuse');
+
+  // Préparer des profils Matching pour les tests
+  await testEnv.withSecurityRulesDisabled(async context => {
+    const db = context.firestore();
+
+    await setDoc(doc(db, 'matchingProfiles/userB'), {
+      userId: 'userB',
+      nom: 'Test',
+      prenom: 'Actif',
+      favoriteMovieIds: [101],
+      genreIds: [1],
+      actorIds: [2],
+      favoriteYears: [2020],
+      isActive: true,
+      updatedAt: new Date()
+    });
+
+    await setDoc(doc(db, 'matchingProfiles/userC'), {
+      userId: 'userC',
+      nom: 'Test',
+      prenom: 'Inactif',
+      favoriteMovieIds: [102],
+      genreIds: [2],
+      actorIds: [3],
+      favoriteYears: [2021],
+      isActive: false,
+      updatedAt: new Date()
+    });
+  });
+
+  // TEST 13 : créer son propre profil Matching
+  await assertSucceeds(
+    setDoc(doc(userA, 'matchingProfiles/userA'), {
+      userId: 'userA',
+      nom: 'Test',
+      prenom: 'User',
+      favoriteMovieIds: [101],
+      genreIds: [1],
+      actorIds: [2],
+      favoriteYears: [2020],
+      isActive: true,
+      updatedAt: new Date()
+    })
+  );
+  console.log('OK 13 - Creation de son propre profil Matching');
+
+  // TEST 14 : lire les profils actifs avec un filtre
+  await assertSucceeds(
+    getDocs(query(
+      collection(userA, 'matchingProfiles'),
+      where('isActive', '==', true)
+    ))
+  );
+  console.log('OK 14 - Lecture des profils Matching actifs');
+
+  // TEST 15 : lire un profil désactivé
+  await assertFails(
+    getDoc(doc(userA, 'matchingProfiles/userC'))
+  );
+  console.log('OK 15 - Lecture d un profil Matching desactivee refusee');
+
+  // TEST 16 : modifier soi-même son statut Matching
+  await assertFails(
+    updateDoc(doc(userA, 'matchingProfiles/userA'), {
+      isActive: false
+    })
+  );
+  console.log('OK 16 - Modification de son statut Matching refusee');
+
+  // TEST 17 : l'administrateur peut désactiver un profil Matching
+  await assertSucceeds(
+    updateDoc(doc(admin, 'matchingProfiles/userB'), {
+      isActive: false
+    })
+  );
+  console.log('OK 17 - Desactivation du profil Matching par admin');
+
 
   // TEST 10 : consulter tous les utilisateurs en tant qu'admin
   await assertSucceeds(getDocs(collection(admin, 'users')));
