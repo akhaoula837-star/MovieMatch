@@ -5,7 +5,11 @@ import {
   Firestore,
   doc,
   getDoc,
-  setDoc
+  setDoc,
+  collection,
+  getDocs,
+  query,
+  where
 } from '@angular/fire/firestore';
 
 import { firstValueFrom } from 'rxjs';
@@ -14,6 +18,9 @@ import { MatchingProfile } from '../models/matching-profile.model';
 import { FavoriteService } from '../core/services/favorite.service';
 import { MovieService } from './movie';
 
+export interface MatchingResult extends MatchingProfile {
+  score: number;
+}
 @Injectable({
   providedIn: 'root'
 })
@@ -45,6 +52,8 @@ export class MatchingService {
 
       // 2. Récupérer les favoris
       const favorites = await this.favoriteService.getUserFavorites(userId);
+     
+
 
       const favoriteMovieIds = new Set<number>();
       const genreIds = new Set<number>();
@@ -143,5 +152,102 @@ export class MatchingService {
 
       return profile;
     });
+    
   }
+  // Rechercher les utilisateurs compatibles
+async findMatches(userId: string): Promise<MatchingResult[]> {
+
+  // Générer ou actualiser le profil de l'utilisateur connecté
+  const currentProfile = await this.generateMatchingProfile(userId);
+
+  return runInInjectionContext(this.injector, async () => {
+
+    // Récupérer uniquement les profils actifs
+    const profilesRef = collection(this.firestore, 'matchingProfiles');
+
+    const activeProfilesQuery = query(
+      profilesRef,
+      where('isActive', '==', true)
+    );
+
+    const snapshot = await getDocs(activeProfilesQuery);
+    
+
+    const results: MatchingResult[] = [];
+
+    // Comparer avec les autres utilisateurs
+    for (const document of snapshot.docs) {
+
+      const otherProfile = document.data() as MatchingProfile;
+
+      // Ne pas comparer l'utilisateur avec lui-même
+      if (otherProfile.userId === userId) {
+        continue;
+      }
+
+      // Calculer les ressemblances
+      const movieScore = this.calculateSimilarity(
+        currentProfile.favoriteMovieIds,
+        otherProfile.favoriteMovieIds
+      );
+
+      const genreScore = this.calculateSimilarity(
+        currentProfile.genreIds,
+        otherProfile.genreIds
+      );
+
+      const actorScore = this.calculateSimilarity(
+        currentProfile.actorIds,
+        otherProfile.actorIds
+      );
+
+      const yearScore = this.calculateSimilarity(
+        currentProfile.favoriteYears,
+        otherProfile.favoriteYears
+      );
+
+      // Calculer le score final sur 100
+      const score = Math.round(
+        movieScore * 40 +
+        genreScore * 30 +
+        actorScore * 20 +
+        yearScore * 10
+      );
+
+      // Garder les utilisateurs ayant une compatibilité
+      if (score > 0) {
+        results.push({
+          ...otherProfile,
+          score
+        });
+      }
+    }
+
+    // Trier du score le plus élevé au plus faible
+    return results.sort((a, b) => b.score - a.score);
+  });
+}
+
+
+// Calculer la similarité entre deux listes
+private calculateSimilarity(
+  list1: number[],
+  list2: number[]
+): number {
+
+  const set1 = new Set(list1);
+  const set2 = new Set(list2);
+
+  const intersection = [...set1].filter(
+    item => set2.has(item)
+  ).length;
+
+  const union = new Set([...set1, ...set2]).size;
+
+  if (union === 0) {
+    return 0;
+  }
+
+  return intersection / union;
+}
 }

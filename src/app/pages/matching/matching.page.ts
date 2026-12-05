@@ -1,7 +1,7 @@
 
-import { Component } from '@angular/core';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 
 import {
   IonBackButton,
@@ -29,6 +29,12 @@ import {
   sadOutline
 } from 'ionicons/icons';
 
+import { AuthService } from '../../core/services/auth.service';
+import {
+  MatchingService,
+  MatchingResult
+} from '../../services/matching';
+
 @Component({
   selector: 'app-matching',
   templateUrl: './matching.page.html',
@@ -49,12 +55,14 @@ import {
 })
 export class MatchingPage {
 
+  private authService = inject(AuthService);
+  private matchingService = inject(MatchingService);
+  private cdr = inject(ChangeDetectorRef);
   isLoading = false;
   hasSearched = false;
   errorMessage = '';
 
-  // Les résultats seront chargés depuis Firebase
-  matches: any[] = [];
+  matches: MatchingResult[] = [];
 
   constructor() {
     addIcons({
@@ -71,20 +79,45 @@ export class MatchingPage {
   }
 
   async findMatches() {
+
     this.isLoading = true;
     this.errorMessage = '';
     this.hasSearched = false;
+    this.matches = [];
 
     try {
-      // La logique de matching sera connectée à Firebase
-      this.matches = [];
+
+      // 1. Récupérer l'utilisateur connecté
+      const user = await firstValueFrom(
+        this.authService.user$
+      );
+
+      if (!user) {
+        throw new Error('Vous devez être connecté.');
+      }
+
+      // 2. Rechercher les utilisateurs compatibles
+      this.matches = await this.matchingService.findMatches(
+        user.uid
+      );
+      
+
+      // 3. Afficher les résultats
       this.hasSearched = true;
 
     } catch (error) {
+
       console.error('Matching error:', error);
-      this.errorMessage = 'Impossible de trouver des matches.';
+
+      this.errorMessage =
+        error instanceof Error
+          ? error.message
+          : 'Impossible de trouver des matches.';
+
     } finally {
-      this.isLoading = false;
-    }
+  this.isLoading = false;
+
+  this.cdr.detectChanges();
+}
   }
 }

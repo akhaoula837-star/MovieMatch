@@ -83,25 +83,46 @@
       </p>
     </div>
 
-    <div class="results-section" *ngIf="matches.length > 0">
-      <h2> Your Movie Matches 💜 </h2>
+  <div class="results-section" *ngIf="hasSearched && matches.length > 0">
 
-      <div class="match-card" *ngFor="let match of matches">
-        <div class="match-avatar">
-          <ion-icon name="person-circle-outline"></ion-icon>
-        </div>
+  <h2>Your Movie Matches 💕</h2>
 
-        <div class="match-info">
-          <h3>{{ match.prenom }} {{ match.nom }}</h3>
-          <p>{{ match.email }}</p>
+  <div class="match-card" *ngFor="let match of matches">
 
-          <div class="match-score">
-            <ion-icon name="heart"></ion-icon>
-            {{ match.score }}% compatibility
-          </div>
+    <div class="match-avatar">
+      <ion-icon name="person-circle-outline"></ion-icon>
+    </div>
+
+    <div class="match-info">
+      <h3>{{ match.prenom }} {{ match.nom }}</h3>
+
+      <div class="match-score">
+        <ion-icon name="heart"></ion-icon>
+        {{ match.score }}% compatibility
+      </div>
+
+      <div class="score-bar">
+        <div
+          class="score-fill"
+          [style.width.%]="match.score">
         </div>
       </div>
+
+      <p *ngIf="match.score >= 75">
+        You have very similar movie tastes!
+      </p>
+
+      <p *ngIf="match.score >= 40 && match.score < 75">
+        You share some movie preferences!
+      </p>
+
+      <p *ngIf="match.score < 40">
+        You have a few preferences in common!
+      </p>
     </div>
+
+  </div>
+</div>
 
     <div class="empty-results" *ngIf="hasSearched && matches.length === 0">
       <ion-icon name="sad-outline"></ion-icon>
