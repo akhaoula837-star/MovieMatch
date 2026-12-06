@@ -1,4 +1,3 @@
-
 import { Injectable, inject, Injector, runInInjectionContext } from '@angular/core';
 
 import {
@@ -17,6 +16,7 @@ import { Movie } from '../../models/movie.model';
 @Injectable({
   providedIn: 'root'
 })
+// Service pour gérer les opérations liées aux utilisateurs et aux films dans Firestore
 export class AdminService {
 
   private firestore = inject(Firestore);
@@ -39,8 +39,6 @@ export class AdminService {
   });
 }
 
-  // Désactiver ou réactiver un compte
- 
   // Désactiver ou réactiver un compte et son profil Matching
   async updateUserStatus(uid: string, isActive: boolean): Promise<void> {
 

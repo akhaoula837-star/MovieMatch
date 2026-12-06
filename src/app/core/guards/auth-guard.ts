@@ -1,4 +1,4 @@
-
+// Auth Guard pour protéger les routes nécessitant une authentification et un profil utilisateur actif
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { map, take, switchMap, from, of, catchError } from 'rxjs';
@@ -6,6 +6,7 @@ import { map, take, switchMap, from, of, catchError } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 import { UserService } from '../services/user.service';
 
+// Fonction de garde d'authentification
 export const authGuard: CanActivateFn = (_route, state) => {
   const authService = inject(AuthService);
   const userService = inject(UserService);

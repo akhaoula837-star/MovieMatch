@@ -1,4 +1,4 @@
-
+// Page d'administration pour gérer les utilisateurs et les films
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -40,6 +40,7 @@ import { Movie } from '../../models/movie.model';
     IonText,
   ],
 })
+// Classe représentant la page d'administration
 export class AdminPage implements OnInit {
 
   private adminService = inject(AdminService);

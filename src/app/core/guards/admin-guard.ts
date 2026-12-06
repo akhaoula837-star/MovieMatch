@@ -1,4 +1,4 @@
-
+// Guard pour vérifier si l'utilisateur est un administrateur et si son compte est actif
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { take, switchMap, from, of, catchError, map } from 'rxjs';

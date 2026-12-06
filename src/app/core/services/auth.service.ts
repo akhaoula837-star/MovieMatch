@@ -1,6 +1,5 @@
-
+// Service d'authentification
 import { Injectable, inject } from '@angular/core';
-
 import {
   Auth,
   authState,
@@ -12,7 +11,7 @@ import {
 
 import type { UserCredential } from 'firebase/auth';
 import { UserService } from './user.service';
-
+// Service d'authentification pour gérer l'inscription, la connexion et la déconnexion des utilisateurs
 @Injectable({
   providedIn: 'root'
 })

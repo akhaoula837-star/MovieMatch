@@ -1,4 +1,3 @@
-
 import { Component, inject } from '@angular/core';
 import {
   FormBuilder,
@@ -6,7 +5,7 @@ import {
   Validators
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-
+// Page de connexion pour les utilisateurs
 import {
   IonContent,
   IonHeader,
@@ -38,6 +37,7 @@ import { AuthService } from '../../core/services/auth.service';
     IonText
   ],
 })
+// Classe représentant la page de connexion
 export class LoginPage {
 
   private fb = inject(FormBuilder);
@@ -46,12 +46,12 @@ export class LoginPage {
 
   loading = false;
   errorMessage = '';
-
+// Formulaire de connexion avec validation des champs email et mot de passe
   form = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]],
   });
-
+// Méthode appelée lors de la soumission du formulaire de connexion
   async onSubmit(): Promise<void> {
 
     if (this.form.invalid) {

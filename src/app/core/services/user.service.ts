@@ -10,6 +10,7 @@ import { User } from '../../models/user.model';
 @Injectable({
   providedIn: 'root'
 })
+// Service pour gérer les opérations liées aux utilisateurs dans Firestore
 export class UserService {
 
   private firestore = inject(Firestore);

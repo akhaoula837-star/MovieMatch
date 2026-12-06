@@ -1,4 +1,4 @@
-
+// Page d'inscription pour les nouveaux utilisateurs
 import { Component, inject } from '@angular/core';
 import {
   AbstractControl,
@@ -49,6 +49,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
     IonText,
   ],
 })
+// Classe représentant la page d'inscription
 export class RegisterPage {
 
   private fb = inject(FormBuilder);
