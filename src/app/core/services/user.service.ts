@@ -5,7 +5,7 @@ import {
   setDoc,
   getDoc,
   updateDoc
-} from '@angular/fire/firestore';
+} from '@angular/fire/firestore';//importation des modules nécessaires pour interagir avec Firestore
 import { User } from '../../models/user.model';
 @Injectable({
   providedIn: 'root'

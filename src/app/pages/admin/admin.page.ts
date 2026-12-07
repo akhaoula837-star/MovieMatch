@@ -14,7 +14,7 @@ import {
   IonTextarea,
   IonList,
   IonText,
-} from '@ionic/angular';
+} from '@ionic/angular';// Importation des composants Ionic nécessaires pour l'interface utilisateur
 
 import { AdminService } from '../../core/services/admin.service';
 import { User } from '../../models/user.model';

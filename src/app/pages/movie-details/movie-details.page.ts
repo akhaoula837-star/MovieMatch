@@ -68,7 +68,7 @@ favoriteMessage = '';
       heartOutline
     });
   }
-
+//c'est la fonction qui s'execute quand la page est initialisée
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
 

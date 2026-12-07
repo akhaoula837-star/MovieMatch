@@ -13,8 +13,8 @@ export const authGuard: CanActivateFn = (_route, state) => {
   const router = inject(Router);
 
   return authService.user$.pipe(
-    take(1),
-    switchMap(user => {
+    take(1),// Prendre la première valeur émise par l'observable user$
+    switchMap(user => {// Passer à un nouvel observable basé sur l'utilisateur actuel
       // Vérifier si l'utilisateur est connecté
       if (!user) {
         return of(router.createUrlTree(['/login'], {

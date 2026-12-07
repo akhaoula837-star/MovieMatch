@@ -1,3 +1,4 @@
+//il permet de définir le composant racine de l'application et d'importer les modules nécessaires pour l'application Ionic.
 import { Component } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular';
 

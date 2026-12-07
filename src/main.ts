@@ -24,7 +24,7 @@ import { getFirestore } from 'firebase/firestore';
 import { AppComponent } from './app/app.component';
 import { routes } from './app/app.routes';
 import { environment } from './environments/environment';
-
+//c le point d'entrée de l'application
 bootstrapApplication(AppComponent, {
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
