@@ -5,11 +5,12 @@ import {
   setDoc,
   getDoc,
   updateDoc
-} from '@angular/fire/firestore';
+} from '@angular/fire/firestore'; // Importation des fonctions Firestore nécessaires pour la gestion des profils utilisateurs
+
 import { User } from '../../models/user.model';
 @Injectable({
   providedIn: 'root'
-})
+}) 
 export class UserService {
 
   private firestore = inject(Firestore);
@@ -41,10 +42,10 @@ export class UserService {
 
     const userRef = doc(this.firestore, `users/${uid}`);
 
-    const userSnapshot = await getDoc(userRef);
+    const userSnapshot = await getDoc(userRef); //getDoc pour récupérer le document utilisateur depuis Firestore
 
     if (userSnapshot.exists()) {
-      return userSnapshot.data() as User;
+      return userSnapshot.data() as User; 
     }
 
     return null;
@@ -58,6 +59,6 @@ export class UserService {
 
     const userRef = doc(this.firestore, `users/${uid}`);
 
-    await updateDoc(userRef, data);
+    await updateDoc(userRef, data); //updateDoc pour mettre à jour le document utilisateur dans Firestore
   }
 }

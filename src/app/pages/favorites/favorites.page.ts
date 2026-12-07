@@ -1,10 +1,12 @@
-import { Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
+import { Component, inject, signal } from '@angular/core'; //signal est utilisé pour créer des signaux réactifs dans Angular
+import { RouterLink } from '@angular/router'; // Importation de RouterLink pour la navigation entre les pages
+import { firstValueFrom } from 'rxjs'; // Importation de firstValueFrom pour convertir un Observable en Promise
+
 import {
   IonBackButton, IonButton, IonButtons, IonContent, IonHeader,
   IonIcon, IonSpinner, IonTitle, IonToolbar,
-} from '@ionic/angular';
+} from '@ionic/angular';  
+
 import { heartHalfOutline } from 'ionicons/icons';
 import { addIcons } from 'ionicons';
 import { trashOutline, heartOutline } from 'ionicons/icons';
@@ -72,7 +74,7 @@ export class FavoritesPage {
     } finally {
       this.isLoading.set(false);
     }
-  }
+  } 
 
   async remove(movie: MovieDetails) {
     const favoriteId = this.favoriteIds.get(movie.id);
@@ -85,6 +87,6 @@ export class FavoritesPage {
     } catch {
       this.errorMessage.set('Suppression impossible.');
     }
-  }
+  } 
 
-}
+} 

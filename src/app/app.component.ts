@@ -9,3 +9,4 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular';
 export class AppComponent {
   constructor() {}
 }
+//component li ykoun fih l-structure générale mta3 l-app, w ykoun fih l-router-outlet li ykoun fih les pages mta3 l-apps

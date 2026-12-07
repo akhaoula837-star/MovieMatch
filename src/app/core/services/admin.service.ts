@@ -16,7 +16,7 @@ import { Movie } from '../../models/movie.model';
 
 @Injectable({
   providedIn: 'root'
-})
+}) //hedhi manha service li bech ykoun accessible fi projet kamel
 export class AdminService {
 
   private firestore = inject(Firestore);
@@ -81,7 +81,7 @@ export class AdminService {
 
   // Récupérer les films ajoutés par l'administrateur
   async getAdminMovies(): Promise<Movie[]> {
-    return runInInjectionContext(this.injector, () => {
+    return runInInjectionContext(this.injector, () => { 
       const moviesRef = collection(this.firestore, 'movies');
 
       return getDocs(moviesRef).then(snapshot =>

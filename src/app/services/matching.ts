@@ -10,7 +10,7 @@ import {
   getDocs,
   query,
   where
-} from '@angular/fire/firestore';
+} from '@angular/fire/firestore'; // Importation des fonctions nécessaires pour interagir avec Firestore, la base de données NoSQL de Firebase.
 
 import { firstValueFrom } from 'rxjs';
 
@@ -24,6 +24,7 @@ export interface MatchingResult extends MatchingProfile {
 @Injectable({
   providedIn: 'root'
 })
+
 export class MatchingService {
 
   private firestore = inject(Firestore);

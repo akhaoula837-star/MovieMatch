@@ -22,6 +22,7 @@ import { UserService } from '../../core/services/user.service';
     IonHeader, IonIcon, IonItem, IonLabel, IonList, IonTitle, IonToolbar,
   ],
 })
+// ProfilePage component displays the user's profile information and provides a logout functionality.
 export class ProfilePage {
   private authService = inject(AuthService);
   private userService = inject(UserService);

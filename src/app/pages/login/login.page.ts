@@ -4,7 +4,7 @@ import {
   FormBuilder,
   ReactiveFormsModule,
   Validators
-} from '@angular/forms';
+} from '@angular/forms'; // Importation du module ReactiveFormsModule pour la gestion des formulaires réactifs et Validators pour la validation
 import { Router, RouterLink } from '@angular/router';
 
 import {

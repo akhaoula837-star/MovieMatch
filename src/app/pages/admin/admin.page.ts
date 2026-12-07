@@ -1,7 +1,7 @@
 
-import { Component, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { Component, OnInit, inject } from '@angular/core'; // Importation inject pour l'injection de dépendances et OnInit pour le cycle de vie du composant
+import { CommonModule } from '@angular/common'; // Importation du module CommonModule pour les directives Angular de base
+import { FormsModule } from '@angular/forms'; // Importation du module FormsModule pour la gestion des formulaires
 
 import {
   IonContent,
@@ -14,8 +14,9 @@ import {
   IonTextarea,
   IonList,
   IonText,
-} from '@ionic/angular';
+} from '@ionic/angular'; // Importation des composants Ionic nécessaires pour l'interface utilisateur
 
+// Importation du service AdminService pour la gestion des utilisateurs et des films
 import { AdminService } from '../../core/services/admin.service';
 import { User } from '../../models/user.model';
 import { Movie } from '../../models/movie.model';
@@ -24,7 +25,7 @@ import { Movie } from '../../models/movie.model';
   selector: 'app-admin',
   templateUrl: './admin.page.html',
   styleUrls: ['./admin.page.scss'],
-  standalone: true,
+  standalone: true, //standalone heya li t5alli l-component ykoun indépendant 
   imports: [
     CommonModule,
     FormsModule,
@@ -39,7 +40,8 @@ import { Movie } from '../../models/movie.model';
     IonList,
     IonText,
   ],
-})
+}) // Déclaration du composant AdminPage avec ses métadonnées
+
 export class AdminPage implements OnInit {
 
   private adminService = inject(AdminService);
@@ -82,7 +84,7 @@ export class AdminPage implements OnInit {
   }
 
   // Activer ou désactiver un utilisateur
-  async toggleUserStatus(user: User): Promise<void> {
+  async toggleUserStatus(user: User): Promise<void> { 
     this.errorMessage = '';
     this.successMessage = '';
 

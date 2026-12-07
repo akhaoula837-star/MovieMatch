@@ -3,7 +3,7 @@ import {
   Component,
   OnInit,
   ChangeDetectorRef
-} from '@angular/core';
+} from '@angular/core'; //changeDetectorRef est utilisé pour forcer la détection des changements dans Angular
 
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';

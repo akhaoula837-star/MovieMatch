@@ -1,6 +1,6 @@
 
 import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
+import { CanActivateFn, Router } from '@angular/router'; 
 import { take, switchMap, from, of, catchError, map } from 'rxjs';
 
 import { AuthService } from '../services/auth.service';
@@ -11,7 +11,7 @@ export const adminGuard: CanActivateFn = () => {
   const userService = inject(UserService);
   const router = inject(Router);
 
-  return authService.user$.pipe(
+  return authService.user$.pipe( 
     take(1),
     switchMap(user => {
       // Vérifier si l'utilisateur est connecté
